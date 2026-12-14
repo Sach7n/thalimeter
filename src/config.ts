@@ -8,6 +8,9 @@ export const site = {
   // One responsive display unit, reused in every slot. Ads stay off until both values are set.
   adsenseSlot: import.meta.env.PUBLIC_ADSENSE_SLOT ?? '',
 };
+/** Translated pages that may be indexed (English is always indexable). Every other /xx/ page is noindex, follow,
+ * left out of the sitemap and out of hreflang. To bring a language back, list its paths here, e.g. '/es/', '/es/rice-calculator/'. */
+export const INDEXABLE_TRANSLATED_PATHS: string[] = [];
 export type Tool = 'rice' | 'water' | 'pasta' | 'meat';
 /** key indexes the dictionary's `tools` entry for the tag, name and blurb. */
 export const TOOLS: { href: string; tool: Tool; key: 'rice' | 'water' | 'convert' | 'pasta' | 'meat' }[] = [

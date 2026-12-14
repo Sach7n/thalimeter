@@ -20,6 +20,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
   </section>
   <RiceCalculator client:load t={islandT(lang)} />
   <AdSlot />
+  {lang === 'en' && <p class="qa-more section"><a href="/rice-cooker-cup-converter/">Rice cooker cup converter</a></p>}
   <section class="section prose">
     <h2>{p.whyH}</h2>
     <p>{p.why}</p>

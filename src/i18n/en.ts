@@ -119,7 +119,7 @@ export const en = {
     title: 'ThaliMeter: How Much Rice, Pasta and Meat to Cook for Any Crowd',
     description: 'How much rice per person? ¼ cup (50 g) uncooked as a side, ½ cup (85 g) as a main. Free calculators for rice, rice-to-water ratio, pasta and meat, in cups and grams.',
     ldDescription: 'Free calculators for how much rice, pasta and meat to cook per person.',
-    h1: 'Cook the right amount.', perPerson: 'per person',
+    h1: 'Rice, Pasta & Meat Portion Calculator: Cook the Right Amount', perPerson: 'per person',
     sideLabel: 'Rice per person, as a side', sideMain: '¼ cup', sideSub: '50 g uncooked · makes ¾ cup cooked',
     mainLabel: 'Rice per person, as the main', mainMain: '½ cup', mainSub: '85 g uncooked · makes 1½ cups cooked',
     pick: 'Rice for a number of people', crowd: 'Your exact crowd',
@@ -149,9 +149,9 @@ export const en = {
     ],
   },
   riceN: {
-    title: 'How Many Cups of Rice for {n} People? {range} Cups',
+    title: 'How Much Rice for {n} People? Calculator, Chart & Cups',
     h1: 'How many cups of rice for {n} people?', crumb: 'Rice for {n} people',
-    description: 'For {n} people, cook {sCups} ({sG}) of uncooked rice as a side, or {mCups} ({mG}) when rice is the main part of the meal. Water, rice-cooker cups and pot size included.',
+    description: 'Rice for {n} people: a calculator and chart for side dish or main, in cups, grams and rice-cooker cups. Includes water, cooked yield and pot size.',
     note: 'That makes about {sCooked} or {mCooked} of cooked rice. On the stove, use {sWater} or {mWater} of water ({sWaterL} or {mWaterL}). In rice-cooker cups (180 ml): {sCooker} or {mCooker}.',
     side: 'As a side dish', main: 'As the main part of the meal', uncooked: '{g} · {lb} uncooked',
     thServed: 'How rice is served', thCups: 'Uncooked (cups)', thWeight: 'Uncooked (weight)', thWater: 'Water (stove)', thCooked: 'Cooked',
@@ -235,8 +235,8 @@ export const en = {
     ],
   },
   pastaN: {
-    title: 'How Much Pasta for {n} People? {g} ({lb}) Dry', h1: 'How much pasta for {n} people?', crumb: 'Pasta for {n} people',
-    description: 'Pasta for {n} people: {g} ({lb}) dry pasta as a main, about {boxes} boxes of 1 lb. Plus water, salt and sauce.',
+    title: 'How Much Pasta for {n} People? Calculator and Chart', h1: 'How much pasta for {n} people?', crumb: 'Pasta for {n} people',
+    description: 'Pasta for {n} people: a calculator and chart for main course or side, in grams, ounces and boxes. Includes water, salt and sauce.',
     main: 'As a main course', side: 'As a side or starter', mainSub: '{lb} dry · {boxes} × 1 lb box · {packs} × 500 g pack', sideSub: '{lb} dry',
     note: 'Boil it in about {water} of water with {salt} tsp of salt{batches}. Sauce: about {sauce}, or {jars} jars of 24 oz.', noteBatches: ', in two or more batches',
     thPasta: 'Pasta (main course)', thWeight: 'Weight', thCooked: 'Cooked',
@@ -268,7 +268,7 @@ export const en = {
   },
   meatOcc: {
     crumb: 'Meat per person', perAdult: 'per adult', rawPer: 'Raw weight per adult', rawPerSub: '{g} g · the only main', ten: 'For 10 adults', tenSub: '{g} raw',
-    descSuffix: 'Chart for 4 to 100 guests and a calculator.',
+    descSuffix: 'Calculator, chart for 4 to 100 guests and buying tips.',
     thGuests: 'Guests (adults)', thRaw: 'Raw weight to buy', thPatties: 'Patties', tableNote: '{label}, the only main, normal appetite.',
     changeLede: 'Add children, add other mains, or plan for leftovers.', tips: 'Tips', other: 'Other occasions',
     pages: {

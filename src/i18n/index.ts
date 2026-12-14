@@ -33,6 +33,9 @@ export function fromPath(path: string): { lang: Lang; base: string } {
   const m = path.match(/^\/(es|it|fr|el|ar|tr|zh)(\/.*)$/);
   return m ? { lang: m[1] as Lang, base: m[2] } : { lang: 'en', base: path };
 }
+import { INDEXABLE_TRANSLATED_PATHS } from '../config';
+/** Whether a page may be indexed: all English pages, plus translated pages listed in config. */
+export const isIndexable = (lang: Lang, base: string) => lang === 'en' || INDEXABLE_TRANSLATED_PATHS.includes(href(lang, base));
 /** getStaticPaths helper for /[lang]/ routes (every language except English). */
 export const otherLangs = () => LANGS.filter((l) => l !== 'en').map((lang) => ({ params: { lang }, props: { lang } }));
 

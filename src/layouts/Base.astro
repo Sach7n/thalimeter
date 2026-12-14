@@ -2,12 +2,15 @@
 import '../styles/global.css';
 import { site, TOOLS, toolFor } from '../config';
 import { RICE_COUNTS } from '../lib/presets';
-import { i18n, LANGS, META, href, tpl } from '../i18n';
-interface Props { title: string; description: string; noindex?: boolean; jsonld?: object | object[] }
-const { title, description, noindex = false, jsonld } = Astro.props;
+import { i18n, LANGS, META, href, tpl, isIndexable } from '../i18n';
+interface Props { title: string; description: string; noindex?: boolean; englishOnly?: boolean; jsonld?: object | object[] }
+const { title, description, noindex: forceNoindex = false, englishOnly = false, jsonld } = Astro.props;
 const path = Astro.url.pathname;
 const { lang, base, d, m, h } = i18n(path);
 const canonical = new URL(path, site.url).href;
+const noindex = forceNoindex || !isIndexable(lang, base);
+// hreflang only among indexable pages, only when there is more than one, and always with x-default.
+const alts = englishOnly || noindex ? [] : LANGS.filter((l) => isIndexable(l, base));
 // Long, answer-bearing titles drop the brand suffix so Google shows the answer, not the name.
 const fullTitle = title.length > 44 ? title : `${title} | ${site.name}`;
 const year = new Date().getFullYear();
@@ -28,9 +31,9 @@ const people = (n: number) => tpl(d.site.footPeople, { n });
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex" />}
-  {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={META[l].code} href={new URL(href(l, base), site.url).href} />)}
-  {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(base, site.url).href} />}
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  {alts.length > 1 && alts.map((l) => <link rel="alternate" hreflang={META[l].code} href={new URL(href(l, base), site.url).href} />)}
+  {alts.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(base, site.url).href} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -60,7 +63,7 @@ const people = (n: number) => tpl(d.site.footPeople, { n });
         <nav class="nav" aria-label={d.site.navAria}>
           {nav.map((n) => <a class={n.cls} href={h(n.href)} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
         </nav>
-        {LANGS.length > 1 && (
+        {LANGS.length > 1 && !englishOnly && (
           <details class="lang">
             <summary aria-label={d.site.language}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>

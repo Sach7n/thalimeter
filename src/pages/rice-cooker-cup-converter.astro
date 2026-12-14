@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import CookerCupConverter from '../components/CookerCupConverter';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { RICE_COOKER_CUP_ML, US_CUP_ML, RICE } from '../lib/kitchen';
+import { faqLd, appLd } from '../lib/seo';
+const title = 'Rice Cooker Cup Converter: Cups, Grams, Servings';
+const description = 'Convert rice-cooker cups (180 ml) to US cups, grams and servings. Pick your rice and get the amount to cook.';
+const faq = [
+  { q: 'How many US cups is a rice-cooker cup?', a: `A rice-cooker cup is ${RICE_COOKER_CUP_ML} ml, so it is about ${(RICE_COOKER_CUP_ML / US_CUP_ML).toFixed(2)} of a US cup (${US_CUP_ML.toFixed(0)} ml).` },
+  { q: 'How many grams is a rice-cooker cup of rice?', a: `About ${Math.round((RICE_COOKER_CUP_ML / US_CUP_ML) * RICE.white.gPerCup)} g of long-grain white rice. Other rice weighs a little more or less, so choose your type in the converter.` },
+];
+const faqEn = faq;
+---
+<Base title={title} description={description} englishOnly jsonld={[appLd('Rice cooker cup converter', '/rice-cooker-cup-converter/', description), faqLd(faqEn)]}>
+  <section class="hero">
+    <h1>Rice cooker cup converter</h1>
+    <p>Rice-cooker cups to US cups, grams and servings, for uncooked rice.</p>
+  </section>
+  <CookerCupConverter client:load />
+  <AdSlot />
+  <p class="qa-more section"><a href="/rice-calculator/">Rice calculator</a> · <a href="/rice-to-water-ratio/">Rice to water ratio</a></p>
+  <Faq items={faqEn} />
+</Base>

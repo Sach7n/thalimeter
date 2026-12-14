@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { writeFileSync } from 'node:fs';
+import { INDEXABLE_TRANSLATED_PATHS } from './src/config.ts';
 
 // Cloudflare adds missing trailing slashes with a 307; search engines want a permanent 301.
 const slashRedirects = {
@@ -15,7 +16,7 @@ const slashRedirects = {
   },
 };
 
-const TOOL_PAGES = ['/rice-calculator/', '/rice-to-water-ratio/', '/uncooked-to-cooked-rice/', '/pasta-calculator/', '/meat-per-person-calculator/'];
+const TOOL_PAGES = ['/rice-calculator/', '/rice-to-water-ratio/', '/uncooked-to-cooked-rice/', '/pasta-calculator/', '/meat-per-person-calculator/', '/rice-cooker-cup-converter/'];
 
 export default defineConfig({
   site: 'https://thalimeter.com',
@@ -26,7 +27,7 @@ export default defineConfig({
     react(),
     slashRedirects,
     sitemap({
-      filter: (page) => !/\/(404|500)(\/|\.html)?$/.test(new URL(page).pathname),
+      filter: (page) => { const p = new URL(page).pathname; return !/\/(404|500)(\/|\.html)?$/.test(p) && (!/^\/(es|it|fr|el|ar|tr|zh)\//.test(p) || INDEXABLE_TRANSLATED_PATHS.includes(p)); },
       serialize(item) {
         const path = new URL(item.url).pathname;
         item.lastmod = new Date().toISOString();

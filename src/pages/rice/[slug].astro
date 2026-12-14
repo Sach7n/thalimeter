@@ -76,6 +76,7 @@ const uncooked = (g: number) => tpl(c.uncooked, { g: f.g(g), lb: f.lb(g) });
     <RiceCalculator client:visible preset={preset} t={islandT(lang)} />
   </section>
   <AdSlot />
+  {lang === 'en' && <p class="qa-more section"><a href="/rice-cooker-cup-converter/">Rice cooker cup converter</a></p>}
   <Faq items={faq} />
   <section class="section">
     <h2>{c.more}</h2>

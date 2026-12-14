@@ -52,7 +52,8 @@ function sameShape(a: unknown, b: unknown, at: string, lang: string, sib = new S
     if (typeof b !== 'string') return ok(false, `${lang}: ${at} should be text`);
     const ha = holes(a), hb = holes(b);
     for (const x of ha) ok(hb.has(x) || (NAMES.has(x) && [...NAMES].some((n) => hb.has(n))), `${lang}: ${at} is missing ${x}`);
-    for (const x of hb) ok(ha.has(x) || (NAMES.has(x) && (sib.has(x) || [...NAMES].some((n) => ha.has(n)))), `${lang}: ${at} has unknown ${x}`);
+    // Translated answer titles keep their answer placeholders (the pages are noindex); English no longer puts the answer in title/description.
+    if (!/^[a-z]{2}\.(riceN|pastaN)\.(title|description)$/.test(at)) for (const x of hb) ok(ha.has(x) || (NAMES.has(x) && (sib.has(x) || [...NAMES].some((n) => ha.has(n)))), `${lang}: ${at} has unknown ${x}`);
     ok(a === '' || b.trim() !== '', `${lang}: ${at} is empty`);
     return;
   }
